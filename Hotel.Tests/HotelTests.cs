@@ -1,9 +1,9 @@
 ﻿namespace Hotel.Tests;
 
 /// <summary>
-/// Юнит-тесты
+/// Тесты
 /// </summary>
-/// <param name="fixture"></param>
+/// <param name="fixture">Фикстура с тестовыми данными</param>
 public class HotelTests(HotelFixture fixture) : IClassFixture<HotelFixture>
 {
     /// <summary>
@@ -14,8 +14,8 @@ public class HotelTests(HotelFixture fixture) : IClassFixture<HotelFixture>
     {
         // Arrange
         var selectedRoomTypeId = 6; // Id указанного типа комнаты
-        ClientFullName[] expectedResult = [
-            new ClientFullName("Сидоров", "Сидор", "Сидорович")
+        (string LastName, string FirstName, string? Patronymic)[] expectedResult = [
+            ("Сидоров", "Сидор", "Сидорович")
         ];
         // Act
         var result = fixture.Bookings
@@ -25,7 +25,7 @@ public class HotelTests(HotelFixture fixture) : IClassFixture<HotelFixture>
             .OrderBy(client => client.LastName, StringComparer.InvariantCulture)
             .ThenBy(client => client.FirstName, StringComparer.InvariantCulture)
             .ThenBy(client => client.Patronymic, StringComparer.InvariantCulture)
-            .Select(client => new ClientFullName(client.LastName, client.FirstName, client.Patronymic))
+            .Select(client => (client.LastName, client.FirstName, client.Patronymic))
             .ToList();
         // Assert
         Assert.Equal(expectedResult, result);
@@ -95,12 +95,12 @@ public class HotelTests(HotelFixture fixture) : IClassFixture<HotelFixture>
     public void Top5ClientsByTotalCostOfStaying()
     {
         // Arrange
-        ClientFullName[] expectedResult = [
-            new ClientFullName("Tanaka", "Hiroshi", null),
-            new ClientFullName("Lee", "Michael", null),
-            new ClientFullName("Garcia", "Carlos", null),
-            new ClientFullName("Müller", "Hans", null),
-            new ClientFullName("Dupont", "Pierre", null)
+        (string LastName, string FirstName, string? Patronymic)[] expectedResult = [
+            ("Tanaka", "Hiroshi", null),
+            ("Lee", "Michael", null),
+            ("Garcia", "Carlos", null),
+            ("Müller", "Hans", null),
+            ("Dupont", "Pierre", null)
         ];
         // Act
         var result = fixture.Bookings
@@ -110,10 +110,7 @@ public class HotelTests(HotelFixture fixture) : IClassFixture<HotelFixture>
             .ThenBy(group => group.Key.FirstName, StringComparer.InvariantCulture)
             .ThenBy(group => group.Key.Patronymic, StringComparer.InvariantCulture)
             .Take(5)
-            .Select(group => new ClientFullName(
-                group.Key.LastName,
-                group.Key.FirstName,
-                group.Key.Patronymic))
+            .Select(group => (group.Key.LastName, group.Key.FirstName, group.Key.Patronymic))
             .ToList();
         // Assert
         Assert.Equal(expectedResult, result);
