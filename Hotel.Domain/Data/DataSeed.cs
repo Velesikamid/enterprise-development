@@ -13,21 +13,21 @@ public static class DataSeed
     /// </summary>
     public static List<RoomType> RoomTypes { get; } =
     [
-        new RoomType { Id = 1, Category = RoomCategory.Economy, Square = 10, BedNumber = 1, HasBathroom = false, Price = 1000 },
-        new RoomType { Id = 2, Category = RoomCategory.Economy, Square = 12, BedNumber = 1, HasBathroom = false, Price = 2000 },
-        new RoomType { Id = 3, Category = RoomCategory.Economy, Square = 14, BedNumber = 1, HasBathroom = false, Price = 2500 },
-        new RoomType { Id = 4, Category = RoomCategory.Standard, Square = 20, BedNumber = 2, HasBathroom = false, Price = 4000 },
-        new RoomType { Id = 5, Category = RoomCategory.Standard, Square = 22, BedNumber = 2, HasBathroom = false, Price = 4500 },
-        new RoomType { Id = 6, Category = RoomCategory.Standard, Square = 25, BedNumber = 2, HasBathroom = false, Price = 5000 },
-        new RoomType { Id = 7, Category = RoomCategory.Deluxe, Square = 30, BedNumber = 3, HasBathroom = true, Price = 8000 },
-        new RoomType { Id = 8, Category = RoomCategory.Deluxe, Square = 32, BedNumber = 3, HasBathroom = true, Price = 8500 },
-        new RoomType { Id = 9, Category = RoomCategory.Deluxe, Square = 35, BedNumber = 3, HasBathroom = true, Price = 9000 },
-        new RoomType { Id = 10, Category = RoomCategory.Suite, Square = 45, BedNumber = 4, HasBathroom = true, Price = 15000 },
-        new RoomType { Id = 11, Category = RoomCategory.Suite, Square = 48, BedNumber = 4, HasBathroom = true, Price = 18000 },
-        new RoomType { Id = 12, Category = RoomCategory.Suite, Square = 50, BedNumber = 4, HasBathroom = true, Price = 20000 },
-        new RoomType { Id = 13, Category = RoomCategory.Presidential, Square = 100, BedNumber = 5, HasBathroom = true, Price = 50000 },
-        new RoomType { Id = 14, Category = RoomCategory.Presidential, Square = 120, BedNumber = 5, HasBathroom = true, Price = 75000 },
-        new RoomType { Id = 15, Category = RoomCategory.Presidential, Square = 150, BedNumber = 5, HasBathroom = true, Price = 100000 }
+        new RoomType { Id = 1, Category = RoomCategory.Economy, Square = 10m, BedNumber = 1, HasBathroom = false, Price = 1000m },
+        new RoomType { Id = 2, Category = RoomCategory.Economy, Square = 12m, BedNumber = 1, HasBathroom = false, Price = 2000m },
+        new RoomType { Id = 3, Category = RoomCategory.Economy, Square = 14m, BedNumber = 1, HasBathroom = false, Price = 2500m },
+        new RoomType { Id = 4, Category = RoomCategory.Standard, Square = 20m, BedNumber = 2, HasBathroom = false, Price = 4000m },
+        new RoomType { Id = 5, Category = RoomCategory.Standard, Square = 22m, BedNumber = 2, HasBathroom = false, Price = 4500m },
+        new RoomType { Id = 6, Category = RoomCategory.Standard, Square = 25m, BedNumber = 2, HasBathroom = false, Price = 5000m },
+        new RoomType { Id = 7, Category = RoomCategory.Deluxe, Square = 30m, BedNumber = 3, HasBathroom = true, Price = 8000m },
+        new RoomType { Id = 8, Category = RoomCategory.Deluxe, Square = 32m, BedNumber = 3, HasBathroom = true, Price = 8500m },
+        new RoomType { Id = 9, Category = RoomCategory.Deluxe, Square = 35m, BedNumber = 3, HasBathroom = true, Price = 9000m },
+        new RoomType { Id = 10, Category = RoomCategory.Suite, Square = 45m, BedNumber = 4, HasBathroom = true, Price = 15000m },
+        new RoomType { Id = 11, Category = RoomCategory.Suite, Square = 48m, BedNumber = 4, HasBathroom = true, Price = 18000m },
+        new RoomType { Id = 12, Category = RoomCategory.Suite, Square = 50m, BedNumber = 4, HasBathroom = true, Price = 20000m },
+        new RoomType { Id = 13, Category = RoomCategory.Presidential, Square = 100m, BedNumber = 5, HasBathroom = true, Price = 50000m },
+        new RoomType { Id = 14, Category = RoomCategory.Presidential, Square = 120m, BedNumber = 5, HasBathroom = true, Price = 75000m },
+        new RoomType { Id = 15, Category = RoomCategory.Presidential, Square = 150m, BedNumber = 5, HasBathroom = true, Price = 100000m }
     ];
 
     /// <summary>

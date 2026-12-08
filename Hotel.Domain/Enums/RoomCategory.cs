@@ -28,6 +28,6 @@ public enum RoomCategory
     /// <summary>
     /// Президентский люкс
     /// </summary>
-    Presidential = 6
+    Presidential = 5
 }
 
