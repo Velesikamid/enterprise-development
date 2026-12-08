@@ -27,21 +27,21 @@ public class HotelFixture
     public HotelFixture()
     {
         // Типы комнат
-        var type1 = new RoomType { Id = 1, Category = Domain.Enums.RoomCategory.Economy, Square = 10, BedNumber = 1, HasBathroom = false, Price = 1000 };
-        var type2 = new RoomType { Id = 2, Category = Domain.Enums.RoomCategory.Economy, Square = 12, BedNumber = 1, HasBathroom = false, Price = 2000 };
-        var type3 = new RoomType { Id = 3, Category = Domain.Enums.RoomCategory.Economy, Square = 14, BedNumber = 1, HasBathroom = false, Price = 2500 };
-        var type4 = new RoomType { Id = 4, Category = Domain.Enums.RoomCategory.Standard, Square = 20, BedNumber = 2, HasBathroom = false, Price = 4000 };
-        var type5 = new RoomType { Id = 5, Category = Domain.Enums.RoomCategory.Standard, Square = 22, BedNumber = 2, HasBathroom = false, Price = 4500 };
-        var type6 = new RoomType { Id = 6, Category = Domain.Enums.RoomCategory.Standard, Square = 25, BedNumber = 2, HasBathroom = false, Price = 5000 };
-        var type7 = new RoomType { Id = 7, Category = Domain.Enums.RoomCategory.Deluxe, Square = 30, BedNumber = 3, HasBathroom = true, Price = 8000 };
-        var type8 = new RoomType { Id = 8, Category = Domain.Enums.RoomCategory.Deluxe, Square = 32, BedNumber = 3, HasBathroom = true, Price = 8500 };
-        var type9 = new RoomType { Id = 9, Category = Domain.Enums.RoomCategory.Deluxe, Square = 35, BedNumber = 3, HasBathroom = true, Price = 9000 };
-        var type10 = new RoomType { Id = 10, Category = Domain.Enums.RoomCategory.Suite, Square = 45, BedNumber = 4, HasBathroom = true, Price = 15000 };
-        var type11 = new RoomType { Id = 11, Category = Domain.Enums.RoomCategory.Suite, Square = 48, BedNumber = 4, HasBathroom = true, Price = 18000 };
-        var type12 = new RoomType { Id = 12, Category = Domain.Enums.RoomCategory.Suite, Square = 50, BedNumber = 4, HasBathroom = true, Price = 20000 };
-        var type13 = new RoomType { Id = 13, Category = Domain.Enums.RoomCategory.Presidential, Square = 100, BedNumber = 5, HasBathroom = true, Price = 50000 };
-        var type14 = new RoomType { Id = 14, Category = Domain.Enums.RoomCategory.Presidential, Square = 120, BedNumber = 5, HasBathroom = true, Price = 75000 };
-        var type15 = new RoomType { Id = 15, Category = Domain.Enums.RoomCategory.Presidential, Square = 150, BedNumber = 5, HasBathroom = true, Price = 100000 };
+        var type1 = new RoomType { Id = 1, Category = Domain.Enums.RoomCategory.Economy, Square = 10m, BedNumber = 1, HasBathroom = false, Price = 1000m };
+        var type2 = new RoomType { Id = 2, Category = Domain.Enums.RoomCategory.Economy, Square = 12m, BedNumber = 1, HasBathroom = false, Price = 2000m };
+        var type3 = new RoomType { Id = 3, Category = Domain.Enums.RoomCategory.Economy, Square = 14m, BedNumber = 1, HasBathroom = false, Price = 2500m };
+        var type4 = new RoomType { Id = 4, Category = Domain.Enums.RoomCategory.Standard, Square = 20m, BedNumber = 2, HasBathroom = false, Price = 4000m };
+        var type5 = new RoomType { Id = 5, Category = Domain.Enums.RoomCategory.Standard, Square = 22m, BedNumber = 2, HasBathroom = false, Price = 4500m };
+        var type6 = new RoomType { Id = 6, Category = Domain.Enums.RoomCategory.Standard, Square = 25m, BedNumber = 2, HasBathroom = false, Price = 5000m };
+        var type7 = new RoomType { Id = 7, Category = Domain.Enums.RoomCategory.Deluxe, Square = 30m, BedNumber = 3, HasBathroom = true, Price = 8000m };
+        var type8 = new RoomType { Id = 8, Category = Domain.Enums.RoomCategory.Deluxe, Square = 32m, BedNumber = 3, HasBathroom = true, Price = 8500m };
+        var type9 = new RoomType { Id = 9, Category = Domain.Enums.RoomCategory.Deluxe, Square = 35m, BedNumber = 3, HasBathroom = true, Price = 9000m };
+        var type10 = new RoomType { Id = 10, Category = Domain.Enums.RoomCategory.Suite, Square = 45m, BedNumber = 4, HasBathroom = true, Price = 15000m };
+        var type11 = new RoomType { Id = 11, Category = Domain.Enums.RoomCategory.Suite, Square = 48m, BedNumber = 4, HasBathroom = true, Price = 18000m };
+        var type12 = new RoomType { Id = 12, Category = Domain.Enums.RoomCategory.Suite, Square = 50m, BedNumber = 4, HasBathroom = true, Price = 20000m };
+        var type13 = new RoomType { Id = 13, Category = Domain.Enums.RoomCategory.Presidential, Square = 100m, BedNumber = 5, HasBathroom = true, Price = 50000m };
+        var type14 = new RoomType { Id = 14, Category = Domain.Enums.RoomCategory.Presidential, Square = 120m, BedNumber = 5, HasBathroom = true, Price = 75000m };
+        var type15 = new RoomType { Id = 15, Category = Domain.Enums.RoomCategory.Presidential, Square = 150m, BedNumber = 5, HasBathroom = true, Price = 100000m };
         RoomTypes.AddRange([type1, type2, type3, type4, type5, type6, type7, type8, type9, type10, type11, type12, type13, type14, type15]);
 
         // Комнаты

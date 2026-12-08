@@ -20,7 +20,7 @@ public class RoomType
     /// <summary>
     /// Площадь
     /// </summary>
-    public required int Square { get; set; }
+    public required decimal Square { get; set; }
 
     /// <summary>
     /// Количество кроватей
@@ -35,5 +35,5 @@ public class RoomType
     /// <summary>
     /// Цена комнаты за сутки проживания
     /// </summary>
-    public required int Price { get; set; }
+    public required decimal Price { get; set; }
 }
