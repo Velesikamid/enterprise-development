@@ -30,4 +30,3 @@ public enum RoomCategory
     /// </summary>
     Presidential = 5
 }
-
