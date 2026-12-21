@@ -7,14 +7,20 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Aspire.Microsoft.EntityFrameworkCore.SqlServer" Version="13.5.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Hotel.Application.Contracts\Hotel.Application.Contracts.csproj" />
     <ProjectReference Include="..\Hotel.application\Hotel.Application.csproj" />
     <ProjectReference Include="..\Hotel.Domain\Hotel.Domain.csproj" />
-    <ProjectReference Include="..\Hotel.Infrastructure.InMemory\Hotel.Infrastructure.InMemory.csproj" />
+    <ProjectReference Include="..\Hotel.Infrastructure.EFCore\Hotel.Infrastructure.EFCore.csproj" />
+    <ProjectReference Include="..\Hotel.ServiceDefaults\Hotel.ServiceDefaults.csproj" />
   </ItemGroup>
 
 </Project>

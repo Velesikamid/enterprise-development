@@ -1,25 +1,35 @@
 using Hotel.Application.Services;
 using Hotel.Domain;
 using Hotel.Domain.Model;
-using Hotel.Infrastructure.InMemory;
+using Hotel.Infrastructure.EFCore;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.AddServiceDefaults();
+builder.AddSqlServerDbContext<HotelDbContext>("hoteldb");
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
-builder.Services.AddSingleton<IRepository<RoomType, long>, RoomTypeInMemoryRepository>();
-builder.Services.AddSingleton<IRepository<Room, long>, RoomInMemoryRepository>();
-builder.Services.AddSingleton<IRepository<Client, long>, ClientInMemoryRepository>();
-builder.Services.AddSingleton<IRepository<Booking, long>, BookingInMemoryRepository>();
+builder.Services.AddScoped<IRepository<RoomType, long>, EfCoreRepository<RoomType, long>>();
+builder.Services.AddScoped<IRepository<Room, long>, EfCoreRepository<Room, long>>();
+builder.Services.AddScoped<IRepository<Client, long>, EfCoreRepository<Client, long>>();
+builder.Services.AddScoped<IRepository<Booking, long>, EfCoreRepository<Booking, long>>();
 
-builder.Services.AddSingleton<RoomTypeService>();
-builder.Services.AddSingleton<RoomService>();
-builder.Services.AddSingleton<ClientService>();
-builder.Services.AddSingleton<BookingService>();
-builder.Services.AddSingleton<HotelAnalyticsService>();
+builder.Services.AddScoped<RoomTypeService>();
+builder.Services.AddScoped<RoomService>();
+builder.Services.AddScoped<ClientService>();
+builder.Services.AddScoped<BookingService>();
+builder.Services.AddScoped<HotelAnalyticsService>();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var dbContext = scope.ServiceProvider.GetRequiredService<HotelDbContext>();
+    await dbContext.Database.MigrateAsync();
+}
 
 if (app.Environment.IsDevelopment())
 {
@@ -28,5 +38,6 @@ if (app.Environment.IsDevelopment())
 
 app.UseAuthorization();
 app.MapControllers();
+app.MapDefaultEndpoints();
 
 app.Run();
