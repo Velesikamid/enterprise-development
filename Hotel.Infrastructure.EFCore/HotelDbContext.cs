@@ -40,6 +40,7 @@ public class HotelDbContext(DbContextOptions<HotelDbContext> options) : DbContex
         {
             entity.ToTable("Bookings");
             entity.HasKey(x => x.Id);
+            entity.Property(x => x.Id).ValueGeneratedOnAdd();
             entity.HasOne(x => x.Client).WithMany().HasForeignKey("ClientId").OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(x => x.Room).WithMany().HasForeignKey("RoomId").OnDelete(DeleteBehavior.Restrict);
         });

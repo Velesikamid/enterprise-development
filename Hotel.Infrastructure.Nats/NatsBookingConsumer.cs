@@ -48,20 +48,17 @@ public sealed class NatsBookingConsumer(
                         continue;
                     }
 
-                    var nextId = await dbContext.Bookings.CountAsync(stoppingToken) == 0
-                        ? 1
-                        : await dbContext.Bookings.MaxAsync(x => x.Id, stoppingToken) + 1;
-
-                    dbContext.Bookings.Add(new Booking
+                    var booking = new Booking
                     {
-                        Id = nextId,
+                        Id = 0,
                         ArrivalDate = dto.ArrivalDate,
                         DayNumber = dto.DayNumber,
                         Client = client,
                         Room = room
-                    });
+                    };
+                    dbContext.Bookings.Add(booking);
                     await dbContext.SaveChangesAsync(stoppingToken);
-                    logger.LogInformation("Saved generated booking {BookingId}", nextId);
+                    logger.LogInformation("Saved generated booking {BookingId}", booking.Id);
                 }
             }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)

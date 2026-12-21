@@ -13,10 +13,9 @@ public class RoomService(IRepository<Room, long> roomRepository, IRepository<Roo
         if (type is null)
             throw new KeyNotFoundException($"Room type {dto.Type.Id} was not found.");
 
-        var rooms = await roomRepository.ReadAll();
         var entity = new Room
         {
-            Id = rooms.Count == 0 ? 1 : rooms.Max(x => x.Id) + 1,
+            Id = 0,
             Number = dto.Number,
             Floor = dto.Floor,
             HasBalcony = dto.HasBalcony,
