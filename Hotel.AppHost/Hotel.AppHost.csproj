@@ -10,11 +10,13 @@
 
   <ItemGroup>
     <PackageReference Include="Aspire.Hosting.AppHost" Version="13.5.0" />
+    <PackageReference Include="Aspire.Hosting.Nats" Version="13.5.0" />
     <PackageReference Include="Aspire.Hosting.SqlServer" Version="13.5.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Hotel.Api\Hotel.Api.csproj" IsAspireProjectResource="true" />
+    <ProjectReference Include="..\Hotel.Generator\Hotel.Generator.csproj" IsAspireProjectResource="true" />
   </ItemGroup>
 
 </Project>
