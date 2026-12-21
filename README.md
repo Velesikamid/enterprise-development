@@ -1,10 +1,10 @@
-﻿# Разработка корпоративных приложений — лабораторная работа №3
+﻿# Разработка корпоративных приложений — лабораторная работа №4
 
 ## Вариант 45
 
 Предметная область: гостиница.
 База данных: MS SQL Server.
-Средство связи для лабораторной №4: NATS.
+Средство связи генератора и сервера: NATS.
 
 ## Реализовано
 
@@ -14,6 +14,9 @@
 - миграции и первичное заполнение базы;
 - Aspire 13.5 для запуска API и MS SQL Server;
 - unit-тесты LINQ-запросов на xUnit v3;
+- Bogus-сервис генерации бронирований через NATS;
+- фоновый consumer на стороне API, сохраняющий полученные контракты в MS SQL Server;
+- ретраи при потере подключения к NATS;
 - GitHub Actions для сборки и тестов.
 
 ## Проекты
@@ -23,8 +26,10 @@
 - `Hotel.Application.Contracts` — DTO-контракты.
 - `Hotel.application` — прикладные сервисы и аналитические запросы.
 - `Hotel.Api` — ASP.NET Core REST API с OpenAPI.
-- `Hotel.AppHost` — Aspire AppHost с MS SQL Server и API.
+- `Hotel.AppHost` — Aspire AppHost с MS SQL Server, NATS, API и генератором.
 - `Hotel.ServiceDefaults` — общие health checks и telemetry-настройки Aspire.
+- `Hotel.Generator` — отдельное Worker-приложение на Bogus, публикующее контракты в NATS.
+- `Hotel.Infrastructure.Nats` — серверный NATS consumer, сохраняющий бронирования в EF Core.
 - `Hotel.Tests` — unit-тесты доменной логики.
 
 ## Запуск через Aspire
@@ -35,7 +40,7 @@
 dotnet run --project Hotel.AppHost/Hotel.AppHost.csproj
 ```
 
-AppHost запускает контейнер MS SQL Server и серверное приложение. Миграции применяются автоматически при старте API.
+AppHost запускает контейнеры MS SQL Server и NATS, серверное приложение и генератор бронирований. Миграции применяются автоматически при старте API.
 
 ## Основные endpoints
 
