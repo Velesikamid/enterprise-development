@@ -1,4 +1,4 @@
-﻿namespace Hotel.Domain.Entities;
+﻿namespace Hotel.Domain.Model;
 
 /// <summary>
 /// Бронирование номера
@@ -8,7 +8,7 @@ public class Booking
     /// <summary>
     /// Идентификатор
     /// </summary>
-    public required int Id { get; set; }
+    public required long Id { get; set; }
 
     /// <summary>
     /// Дата заезда
@@ -18,7 +18,7 @@ public class Booking
     /// <summary>
     /// Количество суток проживания
     /// </summary>
-    public required int DayNumber { get; set; }
+    public required long DayNumber { get; set; }
 
     /// <summary>
     /// Клиент

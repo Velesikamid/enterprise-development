@@ -1,4 +1,4 @@
-﻿namespace Hotel.Domain.Enums;
+﻿namespace Hotel.Shared;
 
 /// <summary>
 /// Категория номера
@@ -30,4 +30,3 @@ public enum RoomCategory
     /// </summary>
     Presidential = 5
 }
-

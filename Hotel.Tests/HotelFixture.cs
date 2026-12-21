@@ -1,7 +1,7 @@
 using Hotel.Domain.Data;
-using Hotel.Domain.Entities;
+using Hotel.Domain.Model;
 
-namespace Hotel.Tests;
+namespace Hotel.Domain.Tests;
 
 /// <summary>
 /// Тестовые данные
@@ -11,20 +11,20 @@ public class HotelFixture
     /// <summary>
     /// Типы номеров
     /// </summary>
-    public List<RoomType> RoomTypes { get; } = DataSeed.RoomTypes;
+    public List<RoomType> RoomTypes { get; } = DataSeeder.RoomTypes;
 
     /// <summary>
     /// Номера
     /// </summary>
-    public List<Room> Rooms { get; } = DataSeed.Rooms;
+    public List<Room> Rooms { get; } = DataSeeder.Rooms;
 
     /// <summary>
     /// Клиенты
     /// </summary>
-    public List<Client> Clients { get; } = DataSeed.Clients;
+    public List<Client> Clients { get; } = DataSeeder.Clients;
 
     /// <summary>
     /// Бронирования
     /// </summary>
-    public List<Booking> Bookings { get; } = DataSeed.Bookings;
+    public List<Booking> Bookings { get; } = DataSeeder.Bookings;
 }

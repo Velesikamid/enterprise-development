@@ -1,4 +1,4 @@
-﻿namespace Hotel.Domain.Entities;
+﻿namespace Hotel.Domain.Model;
 
 /// <summary>
 /// Номер
@@ -8,17 +8,17 @@ public class Room
     /// <summary>
     /// Идентификатор
     /// </summary>
-    public required int Id { get; set; }
+    public required long Id { get; set; }
 
     /// <summary>
     /// Номер комнаты
     /// </summary>
-    public required int Number { get; set; }
+    public required long Number { get; set; }
 
     /// <summary>
     /// Этаж комнаты
     /// </summary>
-    public required int Floor { get; set; }
+    public required long Floor { get; set; }
 
     /// <summary>
     /// Наличие балкона

@@ -1,4 +1,4 @@
-﻿namespace Hotel.Tests;
+﻿namespace Hotel.Domain.Tests;
 
 /// <summary>
 /// Тесты
@@ -39,7 +39,7 @@ public class HotelTests(HotelFixture fixture) : IClassFixture<HotelFixture>
     {
         // Arrange
         var choosedDay = new DateTime(2024, 7, 5); // Выбранная для теста дата
-        int[] expectedResult = [401, 402];
+        long[] expectedResult = [401, 402];
         // Act
         var result = fixture.Bookings
             .Where(booking => booking.ArrivalDate <= choosedDay && booking.ArrivalDate.AddDays(booking.DayNumber) >= choosedDay)
@@ -58,7 +58,7 @@ public class HotelTests(HotelFixture fixture) : IClassFixture<HotelFixture>
     public void Top5MostBookedRooms()
     {
         // Arrange
-        int[] expectedResult = [401, 402, 403, 501, 502];
+        long[] expectedResult = [401, 402, 403, 501, 502];
         // Act
         var result = fixture.Bookings
             .GroupBy(booking => booking.Room.Number)

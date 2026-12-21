@@ -1,4 +1,4 @@
-﻿namespace Hotel.Domain.Entities;
+﻿namespace Hotel.Domain.Model;
 
 /// <summary>
 /// Клиенты
@@ -8,7 +8,7 @@ public class Client
     /// <summary>
     /// Идентификатор
     /// </summary>
-    public required int Id { get; set; }
+    public required long Id { get; set; }
 
     /// <summary>
     /// Номер паспорта

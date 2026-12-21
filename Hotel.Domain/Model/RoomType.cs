@@ -1,6 +1,6 @@
-﻿using Hotel.Domain.Enums;
+﻿using Hotel.Shared;
 
-namespace Hotel.Domain.Entities;
+namespace Hotel.Domain.Model;
 
 /// <summary>
 /// Тип номера
@@ -10,7 +10,7 @@ public class RoomType
     /// <summary>
     /// Идентификатор
     /// </summary>
-    public required int Id { get; set; }
+    public required long Id { get; set; }
 
     /// <summary>
     /// Категория номера
@@ -25,7 +25,7 @@ public class RoomType
     /// <summary>
     /// Количество кроватей
     /// </summary>
-    public required int BedNumber { get; set; }
+    public required long BedNumber { get; set; }
 
     /// <summary>
     /// Наличие ванны/душа

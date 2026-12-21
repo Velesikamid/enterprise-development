@@ -1,4 +1,10 @@
 <Solution>
+  <Folder Name="/Hotel.application/" />
+  <Project Path="Hotel.Api/Hotel.Api.csproj" />
+  <Project Path="Hotel.Application.Contracts/Hotel.Application.Contracts.csproj" Id="445ce48e-7d1d-48a8-be52-67f67a2c1c7d" />
+  <Project Path="Hotel.application/Hotel.Application.csproj" Id="d668f89a-f764-4feb-aa92-4f35a6b2b1e9" />
   <Project Path="Hotel.Domain/Hotel.Domain.csproj" Id="5291a1ad-d822-44fb-a4c5-ad602cb5fba6" />
-  <Project Path="Hotel.Tests/Hotel.Tests.csproj" Id="b534e096-5977-444c-a8d6-44cf37e64b0f" />
+  <Project Path="Hotel.Infrastructure.InMemory/Hotel.Infrastructure.InMemory.csproj" Id="0291a2be-2660-49cf-ad49-b95afe69621b" />
+  <Project Path="Hotel.Shared/Hotel.Shared.csproj" Id="a0a8df4e-a38b-4639-98e9-31f80ddbdbc2" />
+  <Project Path="Hotel.Tests/Hotel.Domain.Tests.csproj" Id="b534e096-5977-444c-a8d6-44cf37e64b0f" />
 </Solution>

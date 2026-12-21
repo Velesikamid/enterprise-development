@@ -1,17 +1,17 @@
-using Hotel.Domain.Entities;
-using Hotel.Domain.Enums;
+using Hotel.Domain.Model;
+using Hotel.Shared;
 
 namespace Hotel.Domain.Data;
 
 /// <summary>
-/// Класс тестовых данных
+/// Класс для первичного наполнения коллекций данными
 /// </summary>
-public static class DataSeed
+public static class DataSeeder
 {
     /// <summary>
     /// Типы номеров
     /// </summary>
-    public static List<RoomType> RoomTypes { get; } =
+    public static readonly List<RoomType> RoomTypes =
     [
         new RoomType { Id = 1, Category = RoomCategory.Economy, Square = 10m, BedNumber = 1, HasBathroom = false, Price = 1000m },
         new RoomType { Id = 2, Category = RoomCategory.Economy, Square = 12m, BedNumber = 1, HasBathroom = false, Price = 2000m },
@@ -33,7 +33,7 @@ public static class DataSeed
     /// <summary>
     /// Номера
     /// </summary>
-    public static List<Room> Rooms { get; } =
+    public static readonly List<Room> Rooms =
     [
         new Room { Id = 1, Number = 101, Floor = 1, HasBalcony = false, Type = RoomTypes[0] },
         new Room { Id = 2, Number = 102, Floor = 1, HasBalcony = false, Type = RoomTypes[1] },
@@ -55,7 +55,7 @@ public static class DataSeed
     /// <summary>
     /// Клиенты
     /// </summary>
-    public static List<Client> Clients { get; } =
+    public static readonly List<Client> Clients =
     [
         new Client { Id = 1, PassportNumber = "1234567890", LastName = "Иванов", FirstName = "Иван", Patronymic = "Иванович", BirthDate = new DateTime(1990, 1, 1), Citizenship = "РФ" },
         new Client { Id = 2, PassportNumber = "0987654321", LastName = "Петров", FirstName = "Петр", Patronymic = "Петрович", BirthDate = new DateTime(1985, 5, 15), Citizenship = "РФ" },
@@ -77,7 +77,7 @@ public static class DataSeed
     /// <summary>
     /// Бронирования
     /// </summary>
-    public static List<Booking> Bookings { get; } =
+    public static readonly List<Booking> Bookings =
     [
         new Booking { Id = 1, ArrivalDate = new DateTime(2024, 6, 1), DayNumber = 3, Client = Clients[0], Room = Rooms[0] },
         new Booking { Id = 2, ArrivalDate = new DateTime(2024, 6, 5), DayNumber = 5, Client = Clients[1], Room = Rooms[1] },
