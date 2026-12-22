@@ -1,4 +1,6 @@
-﻿namespace Hotel.Application.Contracts.Clients;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Hotel.Application.Contracts.Clients;
 
 /// <summary>
 /// DTO для POST/PUT-запросов к клиентам
@@ -9,4 +11,10 @@
 /// <param name="Patronymic">Отчество</param>
 /// <param name="BirthDate">Дата рождения</param>
 /// <param name="Citizenship">Гражданство</param>
-public record ClientCreateUpdateDto(string PassportNumber, string LastName, string FirstName, string? Patronymic, DateTime BirthDate, string Citizenship);
+public record ClientCreateUpdateDto(
+    [property: Required, MaxLength(32)] string PassportNumber,
+    [property: Required, MaxLength(100)] string LastName,
+    [property: Required, MaxLength(100)] string FirstName,
+    [property: MaxLength(100)] string? Patronymic,
+    DateTime BirthDate,
+    [property: Required, MaxLength(100)] string Citizenship);

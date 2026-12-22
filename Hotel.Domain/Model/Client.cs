@@ -8,7 +8,7 @@ public class Client
     /// <summary>
     /// Идентификатор
     /// </summary>
-    public required long Id { get; set; }
+    public long Id { get; set; }
 
     /// <summary>
     /// Номер паспорта

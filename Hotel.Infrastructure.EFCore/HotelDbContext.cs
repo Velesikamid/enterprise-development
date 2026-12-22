@@ -17,6 +17,7 @@ public class HotelDbContext(DbContextOptions<HotelDbContext> options) : DbContex
         {
             entity.ToTable("RoomTypes");
             entity.HasKey(x => x.Id);
+            entity.Property(x => x.Id).ValueGeneratedOnAdd();
             entity.Property(x => x.Category).HasConversion<int>();
             entity.Property(x => x.Square).HasPrecision(18, 2);
             entity.Property(x => x.Price).HasPrecision(18, 2);
@@ -26,6 +27,7 @@ public class HotelDbContext(DbContextOptions<HotelDbContext> options) : DbContex
         {
             entity.ToTable("Rooms");
             entity.HasKey(x => x.Id);
+            entity.Property(x => x.Id).ValueGeneratedOnAdd();
             entity.HasOne(x => x.Type).WithMany().HasForeignKey("RoomTypeId").OnDelete(DeleteBehavior.Restrict);
         });
 
@@ -33,6 +35,12 @@ public class HotelDbContext(DbContextOptions<HotelDbContext> options) : DbContex
         {
             entity.ToTable("Clients");
             entity.HasKey(x => x.Id);
+            entity.Property(x => x.Id).ValueGeneratedOnAdd();
+            entity.Property(x => x.PassportNumber).HasMaxLength(32);
+            entity.Property(x => x.LastName).HasMaxLength(100);
+            entity.Property(x => x.FirstName).HasMaxLength(100);
+            entity.Property(x => x.Patronymic).HasMaxLength(100);
+            entity.Property(x => x.Citizenship).HasMaxLength(100);
             entity.HasIndex(x => x.PassportNumber).IsUnique();
         });
 
@@ -40,6 +48,7 @@ public class HotelDbContext(DbContextOptions<HotelDbContext> options) : DbContex
         {
             entity.ToTable("Bookings");
             entity.HasKey(x => x.Id);
+            entity.Property(x => x.Id).ValueGeneratedOnAdd();
             entity.HasOne(x => x.Client).WithMany().HasForeignKey("ClientId").OnDelete(DeleteBehavior.Restrict);
             entity.HasOne(x => x.Room).WithMany().HasForeignKey("RoomId").OnDelete(DeleteBehavior.Restrict);
         });

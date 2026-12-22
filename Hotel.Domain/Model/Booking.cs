@@ -8,7 +8,7 @@ public class Booking
     /// <summary>
     /// Идентификатор
     /// </summary>
-    public required long Id { get; set; }
+    public long Id { get; set; }
 
     /// <summary>
     /// Дата заезда

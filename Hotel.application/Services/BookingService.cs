@@ -20,10 +20,8 @@ public class BookingService(
         if (room is null)
             throw new KeyNotFoundException($"Room {dto.Room.Id} was not found.");
 
-        var bookings = await bookingRepository.ReadAll();
         var entity = new Booking
         {
-            Id = bookings.Count == 0 ? 1 : bookings.Max(x => x.Id) + 1,
             ArrivalDate = dto.ArrivalDate,
             DayNumber = dto.DayNumber,
             Client = client,

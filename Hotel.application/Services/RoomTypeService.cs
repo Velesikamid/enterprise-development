@@ -9,10 +9,8 @@ public class RoomTypeService(IRepository<RoomType, long> repository) : IApplicat
 {
     public async Task<RoomTypeDto> Create(RoomTypeCreateUpdateDto dto)
     {
-        var entities = await repository.ReadAll();
         var entity = new RoomType
         {
-            Id = entities.Count == 0 ? 1 : entities.Max(x => x.Id) + 1,
             Category = dto.Category,
             Square = dto.Square,
             BedNumber = dto.BedNumber,

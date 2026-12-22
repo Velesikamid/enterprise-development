@@ -1,6 +1,7 @@
 using Hotel.Application.Contracts.Clients;
 using Hotel.Application.Services;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace Hotel.Api.Controllers;
 
@@ -21,8 +22,15 @@ public class ClientsController(ClientService service) : ControllerBase
     [HttpPost]
     public async Task<ActionResult<ClientDto>> Create([FromBody] ClientCreateUpdateDto dto)
     {
-        var created = await service.Create(dto);
-        return CreatedAtAction(nameof(Get), new { id = created.Id }, created);
+        try
+        {
+            var created = await service.Create(dto);
+            return CreatedAtAction(nameof(Get), new { id = created.Id }, created);
+        }
+        catch (DbUpdateException)
+        {
+            return Conflict();
+        }
     }
 
     [HttpPut("{id:long}")]
@@ -30,6 +38,7 @@ public class ClientsController(ClientService service) : ControllerBase
     {
         try { return Ok(await service.Update(dto, id)); }
         catch (KeyNotFoundException) { return NotFound(); }
+        catch (DbUpdateException) { return Conflict(); }
     }
 
     [HttpDelete("{id:long}")]

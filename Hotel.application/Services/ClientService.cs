@@ -9,10 +9,8 @@ public class ClientService(IRepository<Client, long> repository) : IApplicationS
 {
     public async Task<ClientDto> Create(ClientCreateUpdateDto dto)
     {
-        var clients = await repository.ReadAll();
         var entity = new Client
         {
-            Id = clients.Count == 0 ? 1 : clients.Max(x => x.Id) + 1,
             PassportNumber = dto.PassportNumber,
             LastName = dto.LastName,
             FirstName = dto.FirstName,
